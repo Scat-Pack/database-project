@@ -1,5 +1,5 @@
 import sqlite3
-import pathlib import Path
+import pathlib as Path
 import pandas as pd
 import streamlit as st 
 
