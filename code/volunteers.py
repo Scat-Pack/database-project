@@ -14,10 +14,14 @@ def add_volunteer():
         return
 
     query = """
-        INSERT INTO VOLUNTEER 
-        (Volunteer_ID, First_Name, Last_Name, Email, Phone)
-        VALUES (?, ?, ?, ?, ?)
-        """
+        DELETE FROM VOLUNTEER
+        WHERE Volunteer_ID = ?
+        AND NOT EXISTS (
+            SELECT 1
+            FROM RECORDS
+            WHERE RECORDS.Volunteer_ID = VOLUNTEER.Volunteer_ID
+        )
+    """
     result = execute_query(query, (
         volunteer_id,
         first_name,
@@ -106,8 +110,8 @@ def delete_volunteer():
         AND NOT EXISTS(
             SELECT 1
             FROM RECORDS
-            WHERE RECORDS.Volunteer_ID = VOLUNTEER.Volunteer_ID)
-            )
+            WHERE RECORDS.Volunteer_ID = VOLUNTEER.Volunteer_ID
+        )
     """
 
     result = execute_query(query, (volunteer_id,))
@@ -118,7 +122,15 @@ def delete_volunteer():
     elif result == 0:
         print("Volunteer not found or has no service history.")
 
+def count_volunteers():
 
+    query = """
+        SELECT COUNT(*) AS Total_Volunteers
+        FROM VOLUNTEER
+    """
+
+    fetch_data(query)        
+    
 def volunteer_menu():
     while True:
 
@@ -148,4 +160,3 @@ def volunteer_menu():
         else:
             print("Invalid choice. ")
 
-        

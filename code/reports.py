@@ -86,6 +86,23 @@ def inactive_volunteers_report():
 
     fetch_data(query)
 
+def highest_service_hours():
+
+    query = """
+        SELECT MAX(Hours_Served + 0) AS Highest_Hours
+        FROM RECORDS
+    """
+
+    fetch_data(query)
+
+def average_service_hours():
+
+    query = """
+        SELECT AVG(Hours_Served) AS Average_Hours
+        FROM RECORDS
+    """
+
+    fetch_data(query)
 
 def reports_menu():
 
@@ -95,8 +112,7 @@ def reports_menu():
         print("1. Volunteer Service Hours")
         print("2. Service Activity Summary")
         print("3. Monthly Service Hours")
-        print("4. Inactive Volunteers")
-        print("5. Return to Main Menu")
+        print("4. Return to Main Menu")
 
         choice = input("Enter your choice: ")
 
@@ -110,10 +126,6 @@ def reports_menu():
             monthly_hours_report()
 
         elif choice == "4":
-            inactive_volunteers_report()
-
-        elif choice == "5":
             break
-
         else:
             print("Invalid choice.")

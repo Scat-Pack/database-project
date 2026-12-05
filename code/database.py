@@ -28,7 +28,7 @@ def execute_query(query,parameters=()):
 
         return cursor.rowcount
     
-    except(sqlite.Error, OSError, ValueError) as e:
+    except(sqlite3.Error, OSError, ValueError) as e:
 
         if conn is not None:
             conn.rollback()
@@ -68,12 +68,10 @@ def fetch_data(query, parameters=()):
         if conn is not None:
             conn.close()
 
-
 def required_input(prompt):
-
     value = input(prompt).strip()
 
     if not value:
-        raise ValueError("Required fields cannot be empty.")
+        raise ValueError("This field cannot be empty.")
 
-    return value            
+    return value       

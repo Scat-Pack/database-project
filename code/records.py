@@ -56,7 +56,7 @@ def view_records():
                    R.Hours_Served
             FROM RECORDS AS R
             INNER JOIN VOLUNTEER AS V
-                ON R.Vol_ID = V.Vol_ID
+                ON R.Volunteer_ID = V.Volunteer_ID
             INNER JOIN ACTIVITY_SESSION AS S
                 ON R.Session_ID = S.Session_ID
             INNER JOIN SERVICE_ACTIVITY AS A

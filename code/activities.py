@@ -1,6 +1,5 @@
 import sqlite3
-from database import connect_db
-
+from database import connect_db, execute_query, fetch_data, required_input
 
 def add_activity():
 
@@ -134,7 +133,10 @@ def activity_menu():
         print("\n--- SERVICE ACTIVITY MANAGEMENT ---")
         print("1. Add Activity")
         print("2. View Activities")
-        print("3. Return to Main Menu")
+        print("3. Search Activities")
+        print("4. Update Activities")
+        print("5. Delete Activity")
+        print("6. Return to Main Menu")
 
         choice = input("Enter your choice: ")
 

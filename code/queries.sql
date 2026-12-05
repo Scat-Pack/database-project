@@ -75,59 +75,30 @@ ORDER BY Date ASC;
 
 
 -- QUERY 7
--- Calculate total service hours per activity
+-- Count total number of Volunteers
+SELECT COUNT(*) AS Total_Volunteers
+FROM VOLUNTEER;
 
-SELECT A.Activity_ID,
-       A.Name AS Activity_Name,
-       SUM(CAST(R.Hours_Served AS REAL)) AS Total_Hours
-FROM SERVICE_ACTIVITY AS A
-INNER JOIN ACTIVITY_SESSION AS S
-    ON A.Activity_ID = S.Activity_ID
-INNER JOIN RECORDS AS R
-    ON S.Session_ID = R.Session_ID
-GROUP BY A.Activity_ID, A.Name
-ORDER BY Total_Hours DESC;
+-- QUERY 8 
+-- Find the Volunteer with the highest service hours
 
-
--- QUERY 8
--- Find volunteers who have never participated
-
-SELECT V.Volunteer_ID,
-       V.First_Name,
-       V.Last_Name,
-       V.Email
+SELECT V.*, R.Hours_Served AS Highest_Hours
 FROM VOLUNTEER AS V
-LEFT JOIN RECORDS AS R
-    ON V.Volunteer_ID = R.Volunteer_ID
-WHERE R.Participate_ID IS NULL;
+INNER JOIN RECORDS AS R
+ON V.Volunteer_ID = R.Volunteer_ID
+ORDER BY R.Hours_Served + 0 DESC
+LIMIT 1
 
 
 -- QUERY 9
--- Count participating volunteers per activity
+-- Search for Activity by Location
 
-SELECT A.Activity_ID,
-       A.Name AS Activity_Name,
-       COUNT(DISTINCT R.Volunteer_ID) AS Total_Volunteers,
-       COALESCE(
-           SUM(CAST(R.Hours_Served AS REAL)), 0
-       ) AS Total_Hours
-FROM SERVICE_ACTIVITY AS A
-LEFT JOIN ACTIVITY_SESSION AS S
-    ON A.Activity_ID = S.Activity_ID
-LEFT JOIN RECORDS AS R
-    ON S.Session_ID = R.Session_ID
-GROUP BY A.Activity_ID, A.Name
-ORDER BY Total_Volunteers DESC;
-
+SELECT Activity_ID, Name, Location
+FROM SERVICE_ACTIVITY
+WHERE Location LIKE '%Atlanta%';
 
 -- QUERY 10
--- Calculate total service hours by month
+-- Calculate Average Service Hours 
 
-SELECT strftime('%Y-%m', S.Date) AS Month,
-       COUNT(R.Participate_ID) AS Total_Participations,
-       SUM(CAST(R.Hours_Served AS REAL)) AS Total_Hours
-FROM ACTIVITY_SESSION AS S
-INNER JOIN RECORDS AS R
-    ON S.Session_ID = R.Session_ID
-GROUP BY strftime('%Y-%m', S.Date)
-ORDER BY Month ASC;
+SELECT AVG(Hours_Served) AS Average_Hours
+FROM RECORDS;
